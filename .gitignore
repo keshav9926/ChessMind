@@ -1,2 +1,17 @@
-config.bat
-node_modules
+# Build outputs (bridge/chessmind stays tracked: it is the prebuilt Linux binary the Render deploy runs)
+engine/chessmind
+engine/perft
+*.exe
+
+# Downloaded at runtime / logs
+bridge/stockfish/
+bridge/stockfish_bin
+stockfish.tar
+bridge/server.log
+
+# Local config and caches
+.env
+.vscode/
+__pycache__/
+*.pyc
+node_modules/

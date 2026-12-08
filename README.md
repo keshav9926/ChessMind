@@ -3,7 +3,7 @@
 
 🎮 **Play Live (Global Deployment)**: [https://dsa-project-k2ez.onrender.com](https://dsa-project-k2ez.onrender.com)
 
-🔗 **Project Repository**: [GitHub - keshav9926/DSA-project-](https://github.com/keshav9926/DSA-project-)
+🔗 **Project Repository**: [GitHub - keshav9926/ChessMind](https://github.com/keshav9926/ChessMind)
 
 ChessMind is an end-to-end, multi-tiered chess platform featuring a custom-built, highly optimized C++ chess engine communicating via the UCI protocol with a lightweight FastAPI/WebSocket bridge, rendered in a stunning cyberpunk retro-classic neon React dashboard. It includes real-time evaluation, automatic Stockfish suggestions, and difficulty levels.
 
@@ -48,7 +48,7 @@ The C++ engine is located in `/engine` and is built on standard chess programmin
 - **Zobrist Hashing**: Encodes board states into a unique 64-bit signature. The signature is updated incrementally using XOR operations when moves are made or unmade, serving as a primary key for transposition tables.
 
 ### 2. Legal Move Generation (`movegen.h/cpp`)
-- Employs a highly optimized move generator that evaluates pawn advances, knight jumps, sliding attacks (rooks, bishops, queens using magic bitboard logic concepts), and king steps.
+- Employs a highly optimized move generator that evaluates pawn advances, knight jumps, sliding attacks (rooks, bishops, queens via precomputed ray tables and first-blocker scans), and king steps.
 - Captures and normal moves are generated, checked for legality (ensuring the king is not left in check), and tested against standard chess validation suites.
 - **Perft Validation**: Includes an 11-test suite verifying the generator's mathematical correctness across standard and complex tactical positions.
 
@@ -105,12 +105,12 @@ chessmind/
 │   ├── search.h/cpp  ← Minimax search, TT caching, move sorting
 │   ├── book.h        ← Opening book database
 │   ├── perft.cpp     ← Move generator validation test suite
-│   ├── main.cpp      ← UCI protocol loops & Win32Thread pool
+│   ├── main.cpp      ← UCI protocol loop & background search thread
 │   └── Makefile      ← Standard compiler Makefile
 ├── bridge/
 │   ├── server.py     ← FastAPI WebSocket bridge
-│   ├── chessmind.exe ← Engine production binary
-│   └── stockfish.exe ← Stockfish binary (optional, for hints)
+│   ├── chessmind     ← Prebuilt static Linux engine (run by the Render deploy)
+│   └── stockfish_bin ← Stockfish, auto-downloaded on Linux (optional, for hints)
 └── frontend/
     └── index.html    ← React + Vanilla CSS retro neon client
 ```
